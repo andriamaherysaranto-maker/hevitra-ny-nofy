@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="mg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100b2d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>HEVITRY NY NOFY — Tsiambaratelon'ny Nofy</title>
+<style>
+:root{--bg:#100b2d;--panel:#1b1442;--panel2:#241b50;--gold:#e8c46b;--gold2:#fff0bd;--muted:#c2bad8;--white:#fffaf0}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 50% -10%,#40306f 0,#100b2d 48%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:24px 18px 18px;text-align:center;border-bottom:1px solid #4a3a71}
+.logo{width:82px;height:82px;border:2px solid var(--gold);border-radius:50%;margin:auto auto 10px;display:grid;place-items:center;font-family:Georgia,serif;font-size:28px;color:var(--gold2);box-shadow:0 0 24px #d8ad4b55}
+h1{font: bold 23px Georgia,serif;letter-spacing:1px;color:var(--gold2);margin:6px 0}
+.tag{font-size:12px;color:var(--muted);letter-spacing:1.5px}
+main{max-width:760px;margin:auto;padding:18px 16px 100px}
+h2{font: bold 20px Georgia,serif;color:var(--gold2);margin:22px 0 12px}
+.search{display:flex;gap:8px;background:#fff;color:#241b3d;border-radius:14px;padding:7px;margin:18px 0}
+.search input{border:0;outline:0;flex:1;min-width:0;padding:10px;font-size:15px;background:transparent}
+button{border:0;border-radius:11px;background:linear-gradient(135deg,#f5dc91,#c99736);color:#211630;font-weight:700;padding:11px 15px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:linear-gradient(145deg,#261d55,#181239);border:1px solid #514071;border-radius:15px;padding:15px;text-align:left;color:var(--white);min-height:92px}
+.card .icon{font-size:23px;display:block;margin-bottom:7px}.card strong{color:var(--gold2)}
+.box{background:linear-gradient(145deg,#241b50,#171132);border:1px solid #554477;border-radius:17px;padding:17px;margin:14px 0}
+.muted{color:var(--muted);font-size:14px;line-height:1.55}
+.premium{border:1px solid var(--gold);background:linear-gradient(145deg,#3a2a5c,#1b143b);text-align:center}
+.price{font: bold 32px Georgia,serif;color:var(--gold2);margin:8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#120d2feF;border-top:1px solid #514071;display:flex;justify-content:center;gap:4px;padding:9px 5px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}
+nav button{background:transparent;color:var(--muted);padding:9px 12px;font-size:12px}
+nav button.active{color:var(--gold2);background:#382b61}
+.page{display:none}.page.active{display:block}
+.result{border-left:3px solid var(--gold);padding:4px 0 4px 13px;margin:12px 0}
+label{display:block;margin:10px 0 5px;color:var(--gold2);font-size:13px}
+input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #62527e;background:#130e30;color:white}
+textarea{min-height:100px;resize:vertical}
+.small{font-size:11px;color:var(--muted)}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">HN</div>
+  <h1>HEVITRY NY NOFY</h1>
+  <div class="tag">TSIAMBARA-TELON'NY NOFY</div>
+</header>
+<main>
+<section id="home" class="page active">
+  <div class="box">
+    <h2 style="margin-top:0">Tongasoa eto amin'ny tontolon'ny nofy</h2>
+    <p class="muted">Karohy ny tandindona hitanao tao anaty nofy, na jereo ireo sokajy samihafa.</p>
+    <div class="search"><input id="q" placeholder="Ohatra: bibilava, rano, vola..."><button onclick="searchDream()">Karohy</button></div>
+    <div id="searchResult"></div>
+  </div>
+  <h2>Sokajin'ny nofy</h2>
+  <div class="grid">
+    <button class="card" onclick="showDream('bibilava')"><span class="icon">🐍</span><strong>Biby</strong><div class="small">Bibilava, alika, vorona...</div></button>
+    <button class="card" onclick="showDream('rano')"><span class="icon">🌊</span><strong>Rano sy natiora</strong><div class="small">Ranomasina, orana, afo...</div></button>
+    <button class="card" onclick="showDream('vola')"><span class="icon">💰</span><strong>Vola sy harena</strong><div class="small">Vola, volamena, asa...</div></button>
+    <button class="card" onclick="showDream('maty')"><span class="icon">🕯️</span><strong>Olona sy fiainana</strong><div class="small">Havana, maty, zaza...</div></button>
+    <button class="card" onclick="showDream('manidina')"><span class="icon">🌙</span><strong>Hetsika</strong><div class="small">Manidina, mihazakazaka...</div></button>
+    <button class="card" onclick="showDream('trano')"><span class="icon">🏠</span><strong>Toerana</strong><div class="small">Trano, lalana, fasana...</div></button>
+    <button class="card" onclick="go('sikidy')"><span class="icon">🔮</span><strong>Sikidy sy Fanandroana</strong><div class="small">Vintana, andro, isa, lovantsofina...</div></button>
+  </div>
+  <div class="box premium">
+    <div style="font-size:25px">✦ PREMIUM ✦</div>
+    <div class="price">3 000 Ar <span style="font-size:14px">/ volana</span></div>
+    <p class="muted">Sokafy ny fanazavana feno sy ny tahiry rehetra.</p>
+    <button onclick="go('premium')">Hijery ny abonnement</button>
+  </div>
+</section>
+
+<section id="dictionary" class="page">
+  <h2>Rakibolana momba ny nofy</h2>
+  <p class="muted">Misafidiana teny iray hahitana fanazavana santionany.</p>
+  <div id="dictionaryList" class="grid"></div>
+  <div id="dreamDetail" class="box" style="display:none"></div>
+</section>
+
+<section id="sikidy" class="page">
+  <h2>Sikidy sy Fanandroana Malagasy</h2>
+  <p class="muted">Fampahafantarana ara-kolontsaina momba ny fomba amam-panao sy ny lovantsofina malagasy.</p>
+  <div class="grid">
+    <button class="card" onclick="showDream('sikidy')"><span class="icon">🔮</span><strong>Sikidy</strong><div class="small">Voa sy firafitra</div></button>
+    <button class="card" onclick="showDream('fanandroana')"><span class="icon">🌙</span><strong>Fanandroana</strong><div class="small">Andro sy vintana</div></button>
+    <button class="card" onclick="showDream('vintana')"><span class="icon">✨</span><strong>Vintana</strong><div class="small">Fomba fijery nentin-drazana</div></button>
+    <button class="card" onclick="showDream('ody')"><span class="icon">🧿</span><strong>Ody sy finoana</strong><div class="small">Fomba fijery ara-kolontsaina</div></button>
+    <button class="card" onclick="showDream('isa')"><span class="icon">🔢</span><strong>Isa</strong><div class="small">Isa miseho amin'ny nofy</div></button>
+    <button class="card" onclick="showDream('razana')"><span class="icon">🕯️</span><strong>Razana</strong><div class="small">Tandindona sy fomba fijery</div></button>
+  </div>
+  <div id="sikidyDetail" class="box" style="display:none"></div>
+  <p class="small">Fanazavana ara-kolontsaina sy finoana ireo; tsy faminaniana azo antoka ary tsy tokony hanoloana fanapahan-kevitra lehibe.</p>
+</section>
+
+<section id="journal" class="page">
+  <h2>Tahirizo ny nofinao</h2>
+  <div class="box">
+    <label for="dreamDate">Daty</label><input type="date" id="dreamDate">
+    <label for="dreamText">Soraty eto ny nofinao</label><textarea id="dreamText" placeholder="Tantarao araka izay tadidinao..."></textarea>
+    <button onclick="saveDream()">Tehirizo</button>
+  </div>
+  <div id="savedDreams"></div>
+</section>
+
+<section id="premium" class="page">
+  <h2>Abonnement Premium</h2>
+  <div class="box premium">
+    <div style="font-size:25px">✦ HEVITRY NY NOFY ✦</div>
+    <div class="price">3 000 Ar</div><div class="muted">Isam-bolana · 30 andro</div>
+    <p class="muted">Fandoavana amin'ny MVola. Rehefa vita ny fandefasana vola dia ampidiro eto ny référence sy ny laharana nampiasainao. Ho tonga any amin'ny espace administrateur ny fangatahanao.</p>
+  </div>
+  <div class="box">
+    <h2 style="margin-top:0">Fomba fandoavana MVola</h2>
+    <ol class="muted">
+      <li>Safidio ny fandefasana vola amin'ny MVola.</li>
+      <li>Alefaso ny 3 000 Ar amin'ny laharana MVola ofisialin'ny application.</li>
+      <li>Tehirizo ny référence de transaction.</li>
+      <li>Ampidiro eto ambany ny référence sy ny laharana nampiasainao, rehefa tafiditra amin'ny kaontinao.</li>
+    </ol>
+    <div class="box" style="background:#120d30"><div class="small">LAHARANA MVOLA HANDRAISANA NY SARANY</div><div class="price" style="font-size:26px">034 28 772 65</div><button onclick="copyMvola()">Adikao ny laharana</button><p class="small">Alefaso amin’ity laharana ity ny 3 000 Ar. Hamarino tsara ny anaran’ny mpandray asehon’ny MVola alohan’ny hanamafisana.</p></div>
+    <label>Référence de transaction</label><input id="ref" placeholder="Ampidiro ny référence">
+    <label>Laharana finday nampiasaina</label><input id="phone" type="tel" placeholder="034...">
+    <button onclick="submitPayment()">Alefa any amin'ny administrateur</button>
+    <p id="paymentMsg" class="muted"></p>
+    <div id="paymentHistory" class="muted"></div>
+  </div>
+</section>
+
+
+<section id="account" class="page">
+<h2>Kaontiko</h2>
+<div class="box" id="accountStatus">
+<p class="muted">Mamoròna kaonty na midira raha efa manana kaonty ianao.</p>
+<div class="grid">
+<button class="card" onclick="showAccountForm('register')"><span class="icon">✨</span><strong>Mamorona kaonty</strong></button>
+<button class="card" onclick="showAccountForm('login')"><span class="icon">🔐</span><strong>Hiditra</strong></button>
+</div></div>
+<div class="box" id="accountForm" style="display:none">
+<h2 id="accountFormTitle">Mamorona kaonty</h2>
+<label for="accountName">Anarana</label><input id="accountName" autocomplete="name" placeholder="Anaranao">
+<label for="accountEmail">Adiresy mailaka</label><input id="accountEmail" type="email" autocomplete="email" placeholder="anarana@example.com">
+<label for="accountPassword">Teny miafina</label><input id="accountPassword" type="password" placeholder="Farafahakeliny 6 tarehintsoratra">
+<button onclick="saveAccountForm()">Tohizo</button><button onclick="hideAccountForm()" style="margin-left:6px;background:#382b61;color:white">Ajanona</button>
+<p class="small" id="accountFormMsg"></p></div>
+<div class="box" id="accountProfile" style="display:none">
+<div class="small">KAONTINAO</div><h2 id="profileName"></h2><p class="muted" id="profileEmail"></p><p class="muted" id="profilePremium"></p>
+<button onclick="logoutAccount()">Hivoaka</button></div>
+<div class="box"><strong style="color:var(--gold2)">Fanamarihana</strong><p class="muted">Kaonty andrana tehirizina amin’ity navigateur sy téléphone ity ihany ity. Tsy mbola misy serveur na fampifandraisana amin’ny fitaovana hafa. Aza mampiasa teny miafina ampiasainao amin’ny kaonty hafa.</p></div>
+</section>
+<section id="about" class="page">
+  <h2>Momba ny application</h2>
+  <div class="box">
+    <p><strong style="color:var(--gold2)">HEVITRY NY NOFY</strong> dia rakibolana sy toerana itahirizana nofy amin'ny teny Malagasy.</p>
+    <p class="muted">Ny fanazavana dia maneho fomba fijery ara-kolontsaina, ara-panahy, ara-tandindona ary ara-tsaina. Tsy faminaniana azo antoka na porofo momba izay hitranga amin'ny hoavy izy ireny.</p>
+  </div>
+</section>
+</main>
+<nav>
+<button class="active" onclick="go('home',this)">⌂<br>Accueil</button>
+<button onclick="go('dictionary',this)">☾<br>Nofy</button>
+<button onclick="go('journal',this)">▤<br>Tahiry</button>
+<button onclick="go('premium',this)">✦<br>Premium</button><button onclick="go('account',this)">♙<br>Kaonty</button>
+<button onclick="go('about',this)">ⓘ<br>Momba</button>
+</nav>
+<script>
+const meanings={
+ bibilava:{title:"Manonofy bibilava",icon:"🐍",mg:"Amin'ny fomba fijery nentin-drazana sasany, ny bibilava dia mety ho tandindon'ny fiovana, hery miafina na zavatra tokony hotandremana. Miova arakaraka ny kolontsaina sy ny zava-nitranga tao amin'ny nofy ny heviny.",sp:"Amin'ny fandinihana ara-tsaina, mety hifandray amin'ny tahotra, fihenjanana na fiovana iainan'ilay olona izy io.",symbol:"Ny lokony, ny habeny, ny fihetsiny ary ny fihetseham-ponao tao anaty nofy dia manampy amin'ny fandinihana azy."},
+ rano:{title:"Manonofy rano",icon:"🌊",mg:"Matetika ny rano no ampifandraisina amin'ny fihetseham-po, fiainana ary fanadiovana amin'ny tandindona samihafa. Ny rano milamina sy ny rano mikorontana dia mety hanana hevitra samy hafa.",sp:"Mety haneho ny toe-po sy ny fihetseham-po lalina iainan'ny olona.",symbol:"Diniho raha madio sa maloto, milamina sa misamboaravoara ilay rano."},
+ vola:{title:"Manonofy vola",icon:"💰",mg:"Amin'ny fandikana sasany, ny vola dia tandindon'ny hasina, fahafahana, fifanakalozana na ahiahy momba ny fiainana andavanandro.",sp:"Mety hifandray amin'ny filaminana ara-bola, fahatokisan-tena na faniriana hanana fahafahana bebe kokoa.",symbol:"Zava-dehibe ny hoe nahita, nahazo, very sa nizara vola ianao."},
+ maty:{title:"Manonofy olona efa nodimandry",icon:"🕯️",mg:"Amin'ny fomba fijery nentin-drazana sasany, mety ho raisina ho fahatsiarovana na tandindona ara-kolontsaina izany. Tsy midika ho azy fa misy hafatra avy amin'ny maty.",sp:"Matetika ny nofy toy izany dia mety hifandray amin'ny alahelo, fahatsiarovana na zavatra mbola ao am-po.",symbol:"Diniho ny fifandraisanao tamin'ilay olona sy ny fihetseham-po navelan'ilay nofy."},
+ manidina:{title:"Manonofy manidina",icon:"🌙",mg:"Mety ho tandindon'ny fahafahana, faniriana hihoatra sakana na fijerena zavatra amin'ny fomba hafa.",sp:"Mety hifandray amin'ny fahatsapana fahaleovantena na faniriana hiala amin'ny tsindry.",symbol:"Tsarovy raha nahafinaritra sa nampatahotra ilay fanidinana."},
+ trano:{title:"Manonofy trano",icon:"🏠",mg:"Amin'ny fandikana tandindona sasany, ny trano dia mety haneho ny tena, ny fianakaviana na ny fiainana manokana.",sp:"Ny efitra, ny fahadiovana ary ny toetry ny trano dia mety hifandray amin'ny fahatsapana fiarovana sy ny toe-po.",symbol:"Diniho hoe tranonao ve ilay izy, vaovao sa tranainy, milamina sa simba."},
+
+ alika:{title:"Manonofy alika",icon:"🐕",mg:"Amin'ny tandindona sasany, ny alika dia ampifandraisina amin'ny finamanana, fiarovana na fahatokisana. Miankina amin'ny fihetsik'ilay alika sy ny zava-nitranga tao anaty nofy ny fandikana.",sp:"Mety haneho ny fifandraisana amin'ny olona akaiky, ny filàna fiarovana na ny fahatokisana.",symbol:"Jereo raha sariaka, manenjika, manaikitra na very ilay alika."},
+ vorona:{title:"Manonofy vorona",icon:"🐦",mg:"Mety ho tandindon'ny fahafahana, fanantenana, hafatra na faniriana handroso ny vorona amin'ny fandikana sasany.",sp:"Mety hifandray amin'ny faniriana hanana fahaleovantena na hahita vahaolana.",symbol:"Diniho raha manidina, mihira, migadra na maratra ilay vorona."},
+ saka:{title:"Manonofy saka",icon:"🐈",mg:"Ny saka dia mety haneho fahaleovantena, fahamalinana na zavatra sarotra fantarina amin'ny fomba fijery tandindona.",sp:"Mety hifandray amin'ny fahatsapana fahaleovantena, fitandremana na fifandraisana amin'ny hafa.",symbol:"Jereo ny lokony sy ny fihetsiny ary ny fihetseham-ponao."},
+ afo:{title:"Manonofy afo",icon:"🔥",mg:"Mety haneho hery, fiovana, fahatezerana na fanadiovana ny afo amin'ny kolontsaina samihafa.",sp:"Mety hifandray amin'ny fihetseham-po mahery vaika toy ny hatezerana, hafanam-po na tebiteby.",symbol:"Diniho raha mandrehitra, manafana, mandoro na mamono afo ianao."},
+ orana:{title:"Manonofy orana",icon:"🌧️",mg:"Amin'ny fandikana sasany, ny orana dia tandindon'ny fanavaozana, fitomboana na fihetseham-po.",sp:"Mety haneho famoahana alahelo, fahatoniana na tsindry ara-pihetseham-po.",symbol:"Jereo raha malefaka sa mivatravatra ny orana."},
+ ranomasina:{title:"Manonofy ranomasina",icon:"🌊",mg:"Ny ranomasina dia mety ho tandindon'ny halalina, zava-miafina ary zavatra mbola tsy fantatra.",sp:"Mety hifandray amin'ny fihetseham-po lalina na toe-javatra tsapanao fa lehibe noho ianao.",symbol:"Diniho raha milamina, misamboaravoara na rendrika ianao."},
+ nify:{title:"Manonofy nify",icon:"🦷",mg:"Misy fomba fijery nentin-drazana samihafa momba ny nify, saingy tsy misy hevitra tokana eken'ny rehetra.",sp:"Mety hifandray amin'ny tebiteby, fiovana, endrika ivelany na tahotra very zavatra.",symbol:"Tsarovy raha nify latsaka, marary, simba na fotsy."},
+ volo:{title:"Manonofy volo",icon:"💇",mg:"Mety ho tandindon'ny hery, endrika, maha-izy azy na fiovana ny volo.",sp:"Mety hifandray amin'ny fahatokisan-tena sy ny fomba fijerinao ny tenanao.",symbol:"Diniho raha lava, fohy, tapaka na mihintsana ny volo."},
+ zaza:{title:"Manonofy zaza",icon:"👶",mg:"Ny zaza dia mety haneho fiandohana vaovao, fahadiovana na andraikitra vaovao.",sp:"Mety hifandray amin'ny tetikasa vao manomboka, filàna fikarakarana na fahatsiarovana ny fahazazana.",symbol:"Jereo raha fantatrao ilay zaza ary inona no nitranga."},
+ fampakaram_bady:{title:"Manonofy fampakaram-bady",icon:"💍",mg:"Mety ho tandindon'ny firaisana, fifanekena na fiovana lehibe eo amin'ny fiainana.",sp:"Mety haneho fanapahan-kevitra, fanoloran-tena na faniriana hanana fifandraisana akaiky.",symbol:"Diniho raha ianao no manambady sa mijery lanonana."},
+ fiara:{title:"Manonofy fiara",icon:"🚗",mg:"Ny fiara dia mety haneho ny làlana alehanao sy ny fomba itondranao ny fiainanao.",sp:"Mety hifandray amin'ny fahatsapana mifehy ny safidy sy ny tanjonao.",symbol:"Jereo raha ianao no mitondra, iza no miaraka aminao ary aiza no haleha."},
+ lalana:{title:"Manonofy lalana",icon:"🛤️",mg:"Mety ho tandindon'ny safidy, dia na dingana vaovao eo amin'ny fiainana ny lalana.",sp:"Mety haneho fanapahan-kevitra na tsy fahazoana antoka momba ny ho avy.",symbol:"Diniho raha mahitsy, mikitoantoana, mihidy na very lalana ianao."},
+ vola_latsaka:{title:"Manonofy very vola",icon:"🪙",mg:"Amin'ny fomba fijery sasany, mety haneho ahiahy momba ny harena na fahaverezana ny vola very.",sp:"Mety hifandray amin'ny tahotra tsy hahavita, fahatsapana tsy ampy na fahaverezan'ny fahatokisana.",symbol:"Tsarovy hoe very vola, nangalarina sa tsy hitanao intsony."},
+ nify_latsaka:{title:"Manonofy nify latsaka",icon:"🦷",mg:"Misy finoana samihafa momba izany, saingy tsy tokony horaisina ho famantarana loza na fahafatesana azo antoka.",sp:"Mety hifandray amin'ny tebiteby, fiovana na fahatsapana tsy voafehy.",symbol:"Diniho ny toe-javatra iainanao tato ho ato."},
+ fasana:{title:"Manonofy fasana",icon:"🪦",mg:"Mety ho tandindon'ny fahatsiarovana, fiafaran-javatra iray na fanajana ny lasa.",sp:"Mety hifandray amin'ny alahelo, fahaverezana na dingana famaranana zavatra iray.",symbol:"Jereo raha mitsidika fasana, mahita fasana vaovao na mitady olona ianao."},
+ ra:{title:"Manonofy rà",icon:"🩸",mg:"Ny rà dia mety haneho aina, hery, ratra na fifamatorana amin'ny fomba fijery tandindona.",sp:"Mety hifandray amin'ny ratram-po, havizanana na fihetseham-po mahery vaika.",symbol:"Diniho hoe avy aiza ny rà ary inona no tsapanao."},
+ nify_fotsy:{title:"Manonofy nify fotsy",icon:"😁",mg:"Mety ho tandindon'ny fahasalamana, fahatokisana na faniriana hiseho tsara amin'ny hafa.",sp:"Mety hifandray amin'ny fahatokisan-tena sy ny fifandraisana amin'ny olona.",symbol:"Tsarovy raha nitsiky ianao na nijery ny nifinao."},
+ tendrombohitra:{title:"Manonofy tendrombohitra",icon:"⛰️",mg:"Mety haneho tanjona lehibe, sakana na ezaka ilaina hahatratrarana zavatra iray.",sp:"Mety hifandray amin'ny fanamby sy ny fahatsapana fa mandroso tsikelikely.",symbol:"Diniho raha miakatra, midina na mijery tendrombohitra ianao."},
+ lakana:{title:"Manonofy lakana",icon:"🛶",mg:"Mety ho tandindon'ny dia sy ny fandehanana mamakivaky fiovana ny lakana.",sp:"Mety haneho ny fomba iatrehanao fihetseham-po sy toe-javatra tsy azo antoka.",symbol:"Jereo raha mandeha irery, miaraka amin'olona na tafio-drivotra ny dia."},
+ fanalahidy:{title:"Manonofy fanalahidy",icon:"🗝️",mg:"Mety haneho vahaolana, fahafahana miditra na tsiambaratelo ny fanalahidy.",sp:"Mety hifandray amin'ny fahatsapana fa nahita fomba hamahana olana ianao.",symbol:"Tsarovy raha mahita, very na mampiasa fanalahidy."},
+ sikidy:{title:"Sikidy Malagasy",icon:"🔮",mg:"Ny sikidy dia fomba fandinihana nentin-drazana malagasy mampiasa voa sy firafitra. Samy manana ny fomba sy ny fanazavany ny mpandalina arakaraka ny faritra sy ny lovantsofina.",sp:"Azo dinihina ho ampahany amin'ny tantara, kolontsaina ary fomba itadiavan'ny olona hevitra sy tari-dalana izy io.",symbol:"Ny firafitry ny voa sy ny fomba fanisana no fototry ny fomba fanao; mila loharano ara-kolontsaina azo itokisana ny antsipiriany."},
+ fanandroana:{title:"Fanandroana Malagasy",icon:"🌙",mg:"Ny fanandroana dia lovantsofina mandinika ny andro sy ny vintana araka ny fomba fijery malagasy. Mety hiova arakaraka ny faritra sy ny fomban-drazana ny fanazavana.",sp:"Azo raisina ho fomba ara-kolontsaina nandaminana fotoana sy lanonana teo amin'ny fiaraha-monina.",symbol:"Tsy tokony horaisina ho porofo ara-tsiansa na antoka momba ny hoavy ny fanondroana vintana."},
+ vintana:{title:"Vintana",icon:"✨",mg:"Ny vintana dia foto-kevitra hita amin'ny fomba fijery sy lovantsofina samihafa momba ny toe-javatra iainan'ny olona.",sp:"Mety hisy fiantraikany amin'ny fomba andraisana fanapahan-kevitra sy ny fanantenana ny finoana momba ny vintana.",symbol:"Tsy mamaritra tanteraka ny hoavin'ny olona ny vintana; zava-dehibe koa ny safidy sy ny asa atao."},
+ ody:{title:"Ody sy finoana Malagasy",icon:"🧿",mg:"Misy fomba amam-panao sy finoana samihafa momba ny ody eo amin'ny kolontsaina malagasy. Miova arakaraka ny faritra sy ny tantara ny heviny.",sp:"Azo dinihina amin'ny lafiny tantara, kolontsaina ary ny anjara toeran'ny finoana eo amin'ny fiaraha-monina.",symbol:"Fanazavana ara-kolontsaina ihany ity; tsy torolalana amin'ny fampiasana zavatra mety hampidi-doza."},
+ isa:{title:"Isa miseho amin'ny nofy",icon:"🔢",mg:"Amin'ny finoana sy fandikana sasany, mety omena hevitra an'ohatra ny isa. Tsy misy dikany tokana eken'ny rehetra.",sp:"Mety ho isa hitan'ny saina vao haingana na mifandray amin'ny fahatsiarovana sy zava-mitranga andavanandro.",symbol:"Soraty ny isa sy ny toe-javatra nisehoany; aza raisina ho antoka na famantarana hilokana."},
+ razana:{title:"Razana sy tandindona",icon:"🕯️",mg:"Manana toerana lehibe amin'ny fomba fijery sy fomba amam-panao malagasy ny razana. Samy hafa anefa ny fomba fanazavana arakaraka ny faritra sy ny fianakaviana.",sp:"Ny nofy momba ny razana dia mety hifandray amin'ny fahatsiarovana, alahelo, fitiavana na zavatra nianarana tamin'izy ireo.",symbol:"Diniho ny tantaram-pianakaviana sy ny fihetseham-ponao, fa aza maika handray azy ho hafatra azo antoka."},
+};
+function go(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');else [...document.querySelectorAll('nav button')].find(x=>x.textContent.includes(id==='home'?'Accueil':id==='dictionary'?'Nofy':id==='journal'?'Tahiry':id==='premium'?'Premium':id==='account'?'Kaonty':'Momba'))?.classList.add('active');if(id==='journal')renderSaved();if(id==='account')renderAccount()}
+function showDream(k){const d=meanings[k];if(!d)return;go('dictionary');let el=document.getElementById('dreamDetail');el.style.display='block';el.innerHTML=`<h2>${d.icon} ${d.title}</h2><div class="result"><strong>Fomba fijery nentin-drazana</strong><p class="muted">${d.mg}</p></div><div class="result"><strong>Fomba fijery ara-tsaina</strong><p class="muted">${d.sp}</p></div><div class="result"><strong>Tandindona tokony hojerena</strong><p class="muted">${d.symbol}</p></div><p class="small">Fanazavana ankapobeny ihany ireo fa tsy faminaniana azo antoka.</p>`}
+function searchDream(){let q=document.getElementById('q').value.toLowerCase().trim();let k=Object.keys(meanings).find(x=>q.includes(x)||meanings[x].title.toLowerCase().includes(q));let el=document.getElementById('searchResult');if(k){el.innerHTML=`<button onclick="showDream('${k}')">Jereo: ${meanings[k].title} →</button>`}else{el.innerHTML='<p class="muted">Tsy mbola hita ao amin’ny rakibolana santionany io teny io. Andramo: bibilava, rano, vola, maty, manidina na trano.</p>'}}
+
+
+let accountMode='register';
+let currentHNUser=null;
+async function hnApi(path,options={}){
+ const response=await fetch(path,{...options,credentials:'same-origin',headers:{'Content-Type':'application/json',...(options.headers||{})}});
+ let data={};try{data=await response.json()}catch(e){}
+ if(!response.ok)throw new Error(data.error||'Nisy olana tamin’ny fifandraisana amin’ny serveur.');
+ return data;
+}
+function showAccountForm(mode){
+ accountMode=mode;
+ document.getElementById('accountForm').style.display='block';
+ document.getElementById('accountFormTitle').textContent=mode==='register'?'Mamorona kaonty':'Midira amin’ny kaontinao';
+ document.getElementById('accountName').style.display=mode==='register'?'block':'none';
+ document.querySelector('label[for="accountName"]').style.display=mode==='register'?'block':'none';
+ document.getElementById('accountPassword').setAttribute('autocomplete',mode==='register'?'new-password':'current-password');
+ document.getElementById('accountFormMsg').textContent='';
+}
+function hideAccountForm(){document.getElementById('accountForm').style.display='none'}
+async function saveAccountForm(){
+ const name=document.getElementById('accountName').value.trim();
+ const email=document.getElementById('accountEmail').value.trim().toLowerCase();
+ const password=document.getElementById('accountPassword').value;
+ const msg=document.getElementById('accountFormMsg');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Ampidiro adiresy mailaka marina.';return}
+ if(password.length<8){msg.textContent='Teny miafina 8 tarehintsoratra farafahakeliny.';return}
+ if(accountMode==='register' && !name){msg.textContent='Ampidiro ny anaranao.';return}
+ msg.textContent='Andraso kely...';
+ try{
+   const result=await hnApi(accountMode==='register'?'/api/auth/register':'/api/auth/login',{
+     method:'POST',body:JSON.stringify(accountMode==='register'?{name,email,password}:{email,password})
+   });
+   currentHNUser=result.user;
+   document.getElementById('accountPassword').value='';
+   hideAccountForm();renderAccount();loadMyPayments();
+ }catch(e){msg.textContent=e.message}
+}
+async function renderAccount(){
+ try{
+  const result=await hnApi('/api/me');
+  currentHNUser=result.user;
+  document.getElementById('accountStatus').style.display='none';
+  document.getElementById('accountProfile').style.display='block';
+  document.getElementById('profileName').textContent='Tongasoa, '+currentHNUser.name;
+  document.getElementById('profileEmail').textContent=currentHNUser.email;
+  const expiry=currentHNUser.premium_expires_at;
+  const active=expiry && new Date(expiry)>new Date();
+  document.getElementById('profilePremium').textContent=active?'Premium mavitrika hatramin’ny '+new Date(expiry).toLocaleDateString('fr-FR'):'Premium: mbola tsy mavitrika.';
+ }catch(e){
+  currentHNUser=null;
+  document.getElementById('accountStatus').style.display='block';
+  document.getElementById('accountProfile').style.display='none';
+ }
+}
+async function logoutAccount(){
+ try{await hnApi('/api/auth/logout',{method:'POST'})}catch(e){}
+ currentHNUser=null;renderAccount();
+}
+async function submitPayment(){
+ const msg=document.getElementById('paymentMsg');
+ const reference=document.getElementById('ref').value.trim();
+ const senderPhone=document.getElementById('phone').value.trim();
+ if(!currentHNUser){msg.textContent='Mila mamorona kaonty na miditra aloha vao mandefa fangatahana fandoavana.';go('account');return}
+ if(!reference||!senderPhone){msg.textContent='Fenoy ny référence sy ny laharana finday.';return}
+ msg.textContent='Alefa...';
+ try{
+  const result=await hnApi('/api/payments',{method:'POST',body:JSON.stringify({reference,senderPhone,note:'Abonnement Premium HN — 3 000 Ar'})});
+  msg.textContent=result.message||'Voaray ny fangatahana.';
+  document.getElementById('ref').value='';document.getElementById('phone').value='';
+  await loadMyPayments();
+ }catch(e){msg.textContent=e.message}
+}
+async function loadMyPayments(){
+ const box=document.getElementById('paymentHistory');
+ if(!box)return;
+ try{
+  const data=await hnApi('/api/payments/mine');
+  box.innerHTML='<h3>Fandoavako</h3>'+(data.payments.length?data.payments.map(p=>`<div class="box"><b>${Number(p.amount).toLocaleString('fr-FR')} Ar</b> — ${p.status==='pending'?'Miandry fanamarinana':p.status==='approved'?'Voamarina':'Nolavina'}<br><span class="small">Référence: ${escapeHN(p.reference)} · ${new Date(p.submitted_at).toLocaleDateString('fr-FR')}</span></div>`).join(''):'<p>Mbola tsy nandefa fangatahana fandoavana ianao.</p>');
+ }catch(e){box.textContent='Midira amin’ny kaontinao raha hijery ny tantaran’ny fandoavana.'}
+}
+function escapeHN(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function initializeHNAccount(){await renderAccount();await loadMyPayments()}
+function buildDictionary(){document.getElementById('dictionaryList').innerHTML=Object.keys(meanings).map(k=>`<button class="card" onclick="showDream('${k}')"><span class="icon">${meanings[k].icon}</span><strong>${meanings[k].title}</strong></button>`).join('')}
+function saveDream(){let t=document.getElementById('dreamText').value.trim();if(!t){alert('Soraty aloha ny nofinao.');return}let a=JSON.parse(localStorage.getItem('hn_dreams')||'[]');a.unshift({date:document.getElementById('dreamDate').value||new Date().toISOString().slice(0,10),text:t});localStorage.setItem('hn_dreams',JSON.stringify(a));document.getElementById('dreamText').value='';renderSaved();alert('Voatahiry ao amin’ity téléphone ity ny nofinao.')}
+function renderSaved(){let a=JSON.parse(localStorage.getItem('hn_dreams')||'[]');document.getElementById('savedDreams').innerHTML=a.length?a.map(x=>`<div class="box"><div class="small">${x.date}</div><p>${x.text.replaceAll('<','&lt;')}</p></div>`).join(''):'<p class="muted">Mbola tsy misy nofy voatahiry.</p>'}
+function copyMvola(){navigator.clipboard?.writeText("0342877265").then(()=>alert("Voakopia ny laharana MVola.")).catch(()=>alert("Laharana MVola: 034 28 772 65"));}
+function submitPayment(){let r=document.getElementById('ref').value.trim(),p=document.getElementById('phone').value.trim();if(!r||!p){document.getElementById('paymentMsg').textContent='Fenoy ny référence sy ny laharana finday.';return}document.getElementById('paymentMsg').textContent='Voatahiry eto amin’ity fitaovana ity ny antsipiriany. Tsy mbola nalefa tany amin’ny mpitantana na nanokatra Premium izany; mila fanamarinana mivantana aloha.'}
+buildDictionary();document.getElementById('dreamDate').value=new Date().toISOString().slice(0,10);initializeHNAccount();
+</script>
+<script>if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
+</body></html>
